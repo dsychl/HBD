@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Gift 🎁</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+
+    body {
+      background: linear-gradient(135deg, #ffd1e8, #ffe6f2);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5a2a4a;
+      overflow: hidden;
+    }
+
+    .float-bg span {
+      position: absolute;
+      font-size: 24px;
+      animation: floatUp linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(100vh) rotate(0deg); }
+      to { transform: translateY(-10vh) rotate(360deg); }
+    }
+
+    .card {
+      background: #fff;
+      width: 90%;
+      max-width: 900px;
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      text-align: center;
+      animation: fadeIn 1s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.6rem;
+      color: #ff5fa2;
+      margin-bottom: 15px;
+    }
+
+    .subtitle { margin-bottom: 25px; font-size: 1.1rem; }
+
+    .btns button, .yes {
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      margin: 10px;
+      background: #ff5fa2;
+      color: #fff;
+    }
+
+    .no { background: #ffd1e8; color: #5a2a4a; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .photo {
+      position: relative;
+      height: 180px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #ffe6f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .photo.revealed img { display: block; }
+
+    .photo span {
+      position: absolute;
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 6px;
+    }
+
+    .caption {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.85);
+      font-size: 0.85rem;
+      padding: 4px;
+      display: none;
+    }
+
+    .photo.revealed .caption { display: block; }
+
+    .footer { font-size: 0.95rem; opacity: 0.8; margin-top: 20px; }
+    .hidden { display: none; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+    }
+
+    .modal img { max-width: 90%; max-height: 90%; border-radius: 20px; }
+  </style>
+</head>
+<body>
+
+  <div class="float-bg" id="bg"></div>
+
+  <audio id="music" loop controls>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Start Page -->
+  <div class="card" id="startPage">
+    <h1>Wait lang 👀</h1>
+    <p class="subtitle">I made you a small birthday gift.</p>
+    <p class="subtitle">Do you want to see it?</p>
+
+    <div class="btns">
+      <button onclick="startExperience()">YES</button>
+      <button class="no" onclick="handleNo()" id="noBtn">NO</button>
+    </div>
+
+    <p class="subtitle" id="noText"></p>
+  </div>
+
+  <!-- Photo Page -->
+  <div class="card hidden" id="photoPage">
+    <h1>📸</h1>
+    <p class="subtitle">roblox era 👀</p>
+
+    <div class="gallery">
+      <div class="photo" onclick="reveal(this)">
+        <span>paki pindot</span>
+        <img src="photo1.jpg">
+        <div class="caption">first hiking together >> 😌</div>
+      </div>
+      <div class="photo" onclick="reveal(this)">
+        <span>isang pindot pa</span>
+        <img src="photo2.jpg">
+        <div class="caption">our friendship in a nutshell</div>
+      </div>
+      <div class="photo" onclick="reveal(this)">
+        <span>tap tap beh</span>
+        <img src="photo3.jpg">
+        <div class="caption">gusto jollibee pero iniwan aq?</div>
+      </div>
+      <div class="photo" onclick="reveal(this)">
+        <span>pakipindot ulit</span>
+        <img src="photo4.jpg">
+        <div class="caption">core memory naging princess aq</div>
+      </div>
+      <div class="photo" onclick="reveal(this)">
+        <span>last one</span>
+        <img src="photo5.jpg">
+        <div class="caption">ikaw na lang with capy kasi wala na talaga ⭐</div>
+      </div>
+    </div>
+
+    <button class="yes" style="margin-top:25px" onclick="showMessage()">Next</button>
+  </div>
+
+  <!-- Message Page -->
+  <div class="card hidden" id="messagePage">
+    <h1>Happy Birthday Che Che 🎉</h1>
+    <div class="subtitle">cute little gift for my che che
+	sana next time totoong picture na natin ung mga nakalagay dyan ha uwi uwi din.</div>
+    <div class="footer">I hope you enjoy your birthday kasi sumasapaw ka sa valentines pero syempre siya ung sumapaw hindi ikaw. Know that im always here for you kahit na LDR tong friendship na to. ang cute neto diba not all me but chatgpt helped a lot. </div>
+    <button class="yes" style="margin-top:20px" onclick="goHome()">unli to pwede ka bumalik</button>
+  </div>
+
+  <div class="modal" id="modal" onclick="closeModal()">
+    <img id="modalImg" />
+  </div>
+
+  <script>
+    const icons = ['🍒','✨','🎀','⭐'];
+    const bg = document.getElementById('bg');
+
+    for (let i = 0; i < 25; i++) {
+      const span = document.createElement('span');
+      span.innerText = icons[Math.floor(Math.random()*icons.length)];
+      span.style.left = Math.random()*100 + 'vw';
+      span.style.animationDuration = (6 + Math.random()*6) + 's';
+      span.style.fontSize = (18 + Math.random()*18) + 'px';
+      bg.appendChild(span);
+    }
+
+    let noCount = 0;
+    const messages = ['Sure ka? 🤨','Ayaw mo talaga?','Last chance na yan ah','Sige ka…','Wala ka ng choice, YES na 😌'];
+
+    function handleNo() {
+      noCount++;
+      document.getElementById('noText').innerText = messages[Math.min(noCount - 1, messages.length - 1)];
+      if (noCount >= 5) {
+        const btn = document.getElementById('noBtn');
+        btn.innerText = 'YES';
+        btn.classList.remove('no');
+        btn.onclick = startExperience;
+      }
+    }
+
+    function startExperience() {
+      document.getElementById('music').play().catch(()=>{});
+      showPhotos();
+    }
+
+    function reveal(el) {
+      el.classList.add('revealed');
+    }
+
+    function showPhotos() {
+      document.getElementById('startPage').classList.add('hidden');
+      document.getElementById('photoPage').classList.remove('hidden');
+      document.getElementById('messagePage').classList.add('hidden');
+    }
+
+    function showMessage() {
+      document.getElementById('photoPage').classList.add('hidden');
+      document.getElementById('messagePage').classList.remove('hidden');
+    }
+
+    function goHome() {
+      document.getElementById('messagePage').classList.add('hidden');
+      document.getElementById('photoPage').classList.add('hidden');
+      document.getElementById('startPage').classList.remove('hidden');
+      noCount = 0;
+      document.getElementById('noText').innerText = '';
+      const btn = document.getElementById('noBtn');
+      btn.innerText = 'NO';
+      btn.classList.add('no');
+      btn.onclick = handleNo;
+      document.querySelectorAll('.photo').forEach(p => p.classList.remove('revealed'));
+    }
+
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
